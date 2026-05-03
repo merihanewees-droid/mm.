@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Merihan Ewees | Medical Content Writer & SEO Healthcare Specialist</title>
+<meta name="description" content="Pharmacist & Medical Content Writer specializing in SEO-driven healthcare content for pharma brands, medical devices, and healthcare clinics in UAE, US, and UK."/>
+<meta name="keywords" content="medical content writer, SEO medical writer, healthcare content specialist, pharma content writer, patient education writer, healthcare blogger"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0d0c09;
+  --bone:#f5f2ec;
+  --warm:#faf8f4;
+  --sage:#3d5c4a;
+  --sage2:#5a7a67;
+  --sage3:#7a9a87;
+  --gold:#b8935a;
+  --gold2:#d4b07a;
+  --muted:#6b6860;
+  --muted2:#9a9690;
+  --border:#e0dbd2;
+  --white:#ffffff;
+  --card-shadow:0 4px 28px rgba(0,0,0,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{text-decoration:none;}
+img{display:block;max-width:100%;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--sage3);border-radius:99px;}
+
+/* ── UTILITIES ── */
+.container{max-width:1160px;margin:0 auto;padding:0 2.5rem;}
+.sec-label{font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);display:inline-flex;align-items:center;gap:0.55rem;margin-bottom:1rem;}
+.sec-label::before{content:'';width:22px;height:2px;background:var(--sage);flex-shrink:0;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3vw,2.75rem);font-weight:700;line-height:1.14;letter-spacing:-0.015em;color:var(--ink);margin-bottom:1.1rem;}
+.sec-title em{font-style:italic;color:var(--sage);}
+.sec-body{font-size:0.95rem;color:var(--muted);line-height:1.85;max-width:560px;}
+.sec-body strong{color:var(--ink);font-weight:600;}
+.btn{font-size:0.88rem;font-weight:600;letter-spacing:0.03em;padding:15px 30px;border-radius:4px;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.22s;cursor:pointer;}
+.btn-sage{background:var(--sage);color:#fff;}
+.btn-sage:hover{background:var(--sage2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(61,92,74,0.22);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-outline{border:1.5px solid var(--border);color:var(--ink);}
+.btn-outline:hover{border-color:var(--sage);color:var(--sage);}
+.btn-green{background:#25d366;color:#fff;}
+.btn-green:hover{background:#1db954;transform:translateY(-1px);}
+.btn-white{background:#fff;color:var(--sage);}
+.btn-white:hover{background:var(--bone);transform:translateY(-1px);}
+.btn-outline-white{border:2px solid rgba(255,255,255,0.5);color:#fff;}
+.btn-outline-white:hover{border-color:#fff;}
+
+/* ── ANIMATIONS ── */
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes pulseGreen{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.75);}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.12s;}
+.reveal-delay-2{transition-delay:0.24s;}
+.reveal-delay-3{transition-delay:0.36s;}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 2.5rem;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,248,244,0.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.nav.scrolled{border-color:var(--border);box-shadow:0 2px 20px rgba(0,0,0,0.06);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:0.01em;}
+.nav-brand span{color:var(--sage);}
+.nav-menu{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-menu a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);transition:color 0.2s;}
+.nav-menu a:hover{color:var(--ink);}
+.nav-hire{background:var(--sage)!important;color:#fff!important;padding:0.5rem 1.3rem;border-radius:4px;font-weight:600!important;transition:background 0.2s!important;}
+.nav-hire:hover{background:var(--sage2)!important;}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 480px;
+  align-items:center;gap:5rem;
+  padding:9rem 2.5rem 6rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;top:-150px;right:-200px;width:650px;height:650px;background:radial-gradient(circle,rgba(61,92,74,0.07),transparent 68%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-120px;width:450px;height:450px;background:radial-gradient(circle,rgba(184,147,90,0.06),transparent 68%);pointer-events:none;}
+
+.live-pill{display:inline-flex;align-items:center;gap:0.55rem;background:rgba(61,92,74,0.08);border:1px solid rgba(61,92,74,0.2);color:var(--sage);font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.38rem 0.95rem;border-radius:3px;margin-bottom:1.8rem;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);animation:pulseGreen 2.2s infinite;}
+
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4.5vw,3.9rem);font-weight:700;line-height:1.1;letter-spacing:-0.022em;color:var(--ink);margin-bottom:1.4rem;}
+.hero-title em{font-style:italic;color:var(--sage);}
+
+.hero-sub{font-size:1.05rem;line-height:1.78;color:var(--muted);max-width:520px;margin-bottom:1.4rem;}
+.hero-sub strong{color:var(--ink);font-weight:600;}
+
+.proof-row{display:flex;flex-wrap:wrap;gap:1.1rem;margin-bottom:2.2rem;}
+.proof-chip{font-size:0.76rem;color:var(--muted);display:flex;align-items:center;gap:0.4rem;}
+.proof-chip::before{content:'✓';color:var(--sage);font-weight:800;font-size:0.82rem;}
+
+.cta-row{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2.8rem;}
+
+.hero-trust{display:flex;gap:2.5rem;padding-top:2.2rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.trust-stat strong{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1;}
+.trust-stat span{font-size:0.72rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:0.25rem;display:block;}
+
+/* hero right */
+.hero-right{display:flex;flex-direction:column;gap:1.2rem;position:relative;z-index:2;}
+.hero-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.7rem 1.8rem;box-shadow:var(--card-shadow);}
+.hero-card:nth-child(1){animation:floatY 6s ease-in-out infinite;}
+.hero-card:nth-child(2){animation:floatY 6s ease-in-out infinite;animation-delay:-3s;margin-left:2rem;}
+.card-badge{display:inline-block;background:var(--bone);color:var(--sage);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.22rem 0.65rem;border-radius:20px;border:1px solid rgba(61,92,74,0.18);margin-bottom:0.75rem;}
+.hero-card h4{font-size:0.92rem;font-weight:600;color:var(--ink);margin-bottom:0.4rem;line-height:1.35;}
+.hero-card p{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+.fiverr-strip{background:rgba(26,182,134,0.06);border:1px solid rgba(26,182,134,0.2);border-radius:8px;padding:1rem 1.2rem;display:flex;align-items:center;gap:0.8rem;margin-top:0.5rem;}
+.fiverr-strip-text{flex:1;}
+.fiverr-strip-text p{font-size:0.78rem;font-weight:600;color:var(--ink);margin-bottom:0.1rem;}
+.fiverr-strip-text span{font-size:0.68rem;color:var(--muted);}
+.fiverr-btn{font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1ab686;border:1px solid rgba(26,182,134,0.3);padding:0.35rem 0.8rem;border-radius:3px;white-space:nowrap;transition:background 0.2s;}
+.fiverr-btn:hover{background:rgba(26,182,134,0.08);}
+
+/* ══════════════════════════════
+   MARQUEE
+══════════════════════════════ */
+.marquee{overflow:hidden;white-space:nowrap;padding:0.95rem 0;background:var(--sage);border-top:1px solid rgba(0,0,0,0.06);}
+.marquee-inner{display:inline-block;animation:marquee 24s linear infinite;}
+.marquee-inner span{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.85);margin:0 1.8rem;}
+.marquee-inner span::before{content:'✦ ';opacity:0.4;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+.about{background:var(--bone);padding:7rem 0;border-top:1px solid var(--border);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:2.5rem;}
+.about-body{font-size:0.95rem;color:var(--muted);line-height:1.9;}
+.about-body p+p{margin-top:1rem;}
+.about-body strong{color:var(--ink);font-weight:600;}
+.about-body .hl{color:var(--sage);font-weight:500;}
+.disclaimer{margin-top:2rem;padding:1rem 1.2rem;border-left:3px solid var(--sage);background:rgba(61,92,74,0.05);border-radius:0 4px 4px 0;font-size:0.78rem;color:var(--muted2);line-height:1.7;font-style:italic;}
+
+.about-right{display:flex;flex-direction:column;gap:1.2rem;}
+.about-quote{background:var(--sage);color:#fff;padding:2.2rem 2rem;border-radius:10px;position:relative;overflow:hidden;}
+.about-quote::before{content:'"';font-family:'Playfair Display',serif;font-size:5rem;line-height:0.7;position:absolute;top:1.5rem;left:1.5rem;color:rgba(255,255,255,0.15);}
+.about-quote p{font-size:1rem;line-height:1.75;font-style:italic;position:relative;padding-top:1.5rem;}
+.cred-list{display:flex;flex-direction:column;gap:0.8rem;}
+.cred-item{display:flex;align-items:flex-start;gap:0.9rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--border);border-radius:8px;}
+.cred-dot{width:7px;height:7px;background:var(--sage);border-radius:50%;flex-shrink:0;margin-top:0.5rem;}
+.cred-item p{font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:0.15rem;}
+.cred-item span{font-size:0.76rem;color:var(--muted);}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.num-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1.2rem;text-align:center;}
+.num-card strong{display:block;font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:0.3rem;}
+.num-card span{font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;}
+
+/* ══════════════════════════════
+   HOW I WORK
+══════════════════════════════ */
+.process-section{background:var(--ink);padding:6rem 0;border-top:1px solid rgba(255,255,255,0.06);}
+.process-section .sec-label{color:var(--gold2);}
+.process-section .sec-label::before{background:var(--gold2);}
+.process-section .sec-title{color:#fff;}
+.process-section .sec-title em{color:var(--gold2);}
+.process-section .sec-body{color:rgba(255,255,255,0.55);}
+.process-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,0.06);margin-top:3rem;}
+.pstep{background:#0d0c09;padding:2rem 1.6rem;position:relative;transition:background 0.25s;}
+.pstep:hover{background:#141210;}
+.pstep::after{content:'→';position:absolute;top:50%;right:-12px;transform:translateY(-50%);font-size:1rem;color:rgba(255,255,255,0.15);z-index:2;background:#0d0c09;padding:0 4px;}
+.pstep:last-child::after{display:none;}
+.pstep-num{font-family:'Playfair Display',serif;font-weight:700;font-size:2.2rem;color:rgba(184,147,90,0.15);display:block;line-height:1;margin-bottom:0.8rem;}
+.pstep-icon{font-size:1.4rem;display:block;margin-bottom:0.6rem;}
+.pstep-title{font-size:0.82rem;font-weight:600;color:#fff;margin-bottom:0.4rem;}
+.pstep-sub{font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+
+/* ══════════════════════════════
+   SERVICES
+══════════════════════════════ */
+.services{background:var(--warm);padding:7rem 0;border-top:1px solid var(--border);}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:3.5rem;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:2.2rem;position:relative;overflow:hidden;transition:box-shadow 0.25s,transform 0.22s,border-color 0.22s;display:flex;flex-direction:column;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.svc-card:hover{box-shadow:0 14px 48px rgba(0,0,0,0.1);transform:translateY(-3px);border-color:transparent;}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--bone);line-height:1;margin-bottom:1rem;}
+.svc-card h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.6rem;line-height:1.35;}
+.svc-card p{font-size:0.84rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem;flex-grow:1;}
+.svc-outcomes{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.4rem;}
+.svc-outcomes li{font-size:0.78rem;color:var(--sage);font-weight:500;display:flex;align-items:flex-start;gap:0.5rem;line-height:1.4;}
+.svc-outcomes li::before{content:'→';font-size:0.72rem;flex-shrink:0;margin-top:0.1rem;}
+
+.svc-cta{text-align:center;margin-top:2.5rem;padding:2rem;background:#fff;border:1px solid var(--border);border-radius:8px;}
+.svc-cta p{font-size:0.9rem;color:var(--muted);margin-bottom:1.2rem;}
+.svc-cta strong{color:var(--ink);}
+
+/* ══════════════════════════════
+   PORTFOLIO
+══════════════════════════════ */
+.portfolio{background:var(--bone);padding:7rem 0;border-top:1px solid var(--border);}
+.portfolio-note{display:inline-block;font-size:0.78rem;color:var(--muted);font-style:italic;border:1px solid var(--border);padding:0.5rem 1rem;border-radius:4px;margin-bottom:2.5rem;}
+
+/* category row */
+.cat-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;margin-top:0.5rem;}
+.cat-pill{font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.28rem 0.8rem;border-radius:99px;white-space:nowrap;}
+.cp-h{background:rgba(61,92,74,0.1);color:var(--sage);border:1px solid rgba(61,92,74,0.22);}
+.cp-p{background:rgba(184,147,90,0.1);color:var(--gold);border:1px solid rgba(184,147,90,0.22);}
+.cp-d{background:rgba(61,92,74,0.07);color:var(--sage2);border:1px solid rgba(61,92,74,0.18);}
+.cp-a{background:rgba(184,147,90,0.07);color:var(--gold2);border:1px solid rgba(184,147,90,0.18);}
+.cat-line{flex:1;height:1px;background:var(--border);}
+.cat-count{font-size:0.6rem;color:var(--muted2);}
+
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:3.5rem;}
+.p-grid.single{grid-template-columns:1fr;}
+.p-grid.two{grid-template-columns:1fr 1fr;}
+
+.pcard{background:#fff;padding:2rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:box-shadow 0.25s,transform 0.22s;}
+.pcard:hover{box-shadow:var(--card-shadow);transform:translateY(-2px);}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity 0.3s;}
+.pcard:hover::before{opacity:1;}
+.pcard.ph::before{background:linear-gradient(90deg,var(--sage),var(--sage3));}
+.pcard.pp::before{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.pcard.pd::before{background:linear-gradient(90deg,var(--sage2),var(--sage));}
+.pcard.pa::before{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+
+.p-badge{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:3px;width:fit-content;margin-bottom:0.7rem;}
+.pbh{background:rgba(61,92,74,0.08);color:var(--sage);}
+.pbp{background:rgba(184,147,90,0.08);color:var(--gold);}
+.pbd{background:rgba(61,92,74,0.06);color:var(--sage2);}
+.pba{background:rgba(184,147,90,0.06);color:var(--gold2);}
+.lang-chip{background:currentColor;font-size:0.46rem;padding:0.06rem 0.26rem;border-radius:2px;opacity:0.5;}
+
+.p-title{font-size:0.92rem;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:0.28rem;}
+.p-title.rtl{direction:rtl;text-align:right;}
+.p-meta{font-size:0.7rem;color:var(--muted2);margin-bottom:0.9rem;font-style:italic;}
+.p-meta.rtl{direction:rtl;text-align:right;}
+
+.p-excerpt{background:var(--bone);border-left:2.5px solid;padding:0.9rem 1rem;margin-bottom:0.9rem;font-size:0.78rem;line-height:1.82;color:var(--muted);font-style:italic;flex-grow:1;}
+.p-excerpt.eh{border-color:rgba(61,92,74,0.4);}
+.p-excerpt.ep{border-color:rgba(184,147,90,0.4);}
+.p-excerpt.ed{border-color:rgba(61,92,74,0.3);}
+.p-excerpt.ea{border-color:rgba(184,147,90,0.35);direction:rtl;text-align:right;font-style:normal;}
+.p-excerpt p+p{margin-top:0.65rem;}
+.p-excerpt ol,.p-excerpt ul{padding-left:1.1rem;margin-top:0.4rem;}
+.p-excerpt li{margin-bottom:0.38rem;}
+.p-excerpt strong{font-weight:600;font-style:normal;color:var(--ink);}
+
+.p-value{background:rgba(61,92,74,0.05);border:1px solid rgba(61,92,74,0.12);padding:0.7rem 0.9rem;border-radius:4px;font-size:0.72rem;color:var(--sage);line-height:1.55;margin-bottom:0.9rem;}
+.p-value.vp{background:rgba(184,147,90,0.05);border-color:rgba(184,147,90,0.15);color:var(--gold);}
+.p-value strong{font-weight:600;}
+
+.p-tags{display:flex;flex-wrap:wrap;gap:0.38rem;margin-top:auto;}
+.ptag{font-size:0.58rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted2);border:1px solid var(--border);padding:0.15rem 0.45rem;border-radius:2px;}
+
+/* ══════════════════════════════
+   WHY CHOOSE ME
+══════════════════════════════ */
+.why{background:var(--ink);padding:7rem 0;border-top:1px solid rgba(255,255,255,0.05);}
+.why .sec-label{color:var(--gold2);}
+.why .sec-label::before{background:var(--gold2);}
+.why .sec-title{color:#fff;}
+.why .sec-title em{color:var(--gold2);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.why-card{padding:2rem;border:1px solid rgba(255,255,255,0.07);border-radius:10px;transition:border-color 0.25s,background 0.25s;}
+.why-card:hover{border-color:rgba(184,147,90,0.3);background:rgba(255,255,255,0.02);}
+.why-icon{font-size:1.5rem;display:block;margin-bottom:1rem;}
+.why-card h3{font-size:0.95rem;font-weight:600;color:#fff;margin-bottom:0.6rem;line-height:1.38;}
+.why-card p{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.72;}
+.why-card p strong{color:var(--gold2);font-weight:600;}
+
+/* ══════════════════════════════
+   SAMPLE TOPICS
+══════════════════════════════ */
+.samples{background:var(--warm);padding:7rem 0;border-top:1px solid var(--border);}
+.sample-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:2.5rem;}
+.sample-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:2rem 2.2rem;display:grid;grid-template-columns:48px 1fr;gap:1.5rem;align-items:start;transition:box-shadow 0.22s;}
+.sample-item:hover{box-shadow:var(--card-shadow);}
+.s-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--bone);line-height:1;}
+.s-content h3{font-size:0.95rem;font-weight:600;color:var(--ink);margin-bottom:0.45rem;line-height:1.4;}
+.s-content p{font-size:0.83rem;color:var(--muted);line-height:1.68;margin-bottom:0.9rem;}
+.kw-row{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.kw{background:rgba(61,92,74,0.07);color:var(--sage);font-size:0.68rem;font-weight:600;letter-spacing:0.04em;padding:0.2rem 0.6rem;border-radius:3px;}
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+.testimonials{background:var(--bone);padding:7rem 0;border-top:1px solid var(--border);}
+.testi-note{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(184,147,90,0.08);border:1px solid rgba(184,147,90,0.2);color:var(--gold);font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.9rem;border-radius:3px;margin-bottom:2rem;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.tcard{background:#fff;border:1px solid var(--border);border-radius:10px;padding:2rem;position:relative;}
+.tcard::before{content:'"';font-family:'Playfair Display',serif;font-size:4.5rem;line-height:0.7;position:absolute;top:1.2rem;right:1.5rem;color:rgba(61,92,74,0.08);}
+.stars{color:var(--gold);font-size:0.85rem;letter-spacing:2px;margin-bottom:1rem;}
+.tcard blockquote{font-size:0.87rem;color:var(--ink);line-height:1.78;font-style:italic;margin-bottom:1.5rem;}
+.tcard-author{display:flex;align-items:center;gap:0.9rem;}
+.t-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:#fff;flex-shrink:0;}
+.av1{background:var(--sage);}
+.av2{background:var(--gold);}
+.av3{background:var(--sage2);}
+.t-name{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:0.1rem;}
+.t-role{font-size:0.72rem;color:var(--muted);}
+
+/* ══════════════════════════════
+══════════════════════════════ */
+
+
+
+
+
+
+/* ══════════════════════════════
+   SKILLS BAR
+══════════════════════════════ */
+.skills-bar{background:var(--sage);padding:2rem 0;border-top:1px solid rgba(0,0,0,0.06);}
+.skills-bar-inner{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;}
+.sb-label{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);white-space:nowrap;}
+.sb-tags{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.sb-tag{background:rgba(255,255,255,0.12);color:#fff;padding:0.28rem 0.8rem;font-size:0.66rem;border-radius:99px;letter-spacing:0.03em;transition:background 0.2s;}
+.sb-tag:hover{background:rgba(255,255,255,0.22);}
+
+/* ══════════════════════════════
+   CTA / CONTACT
+══════════════════════════════ */
+.cta{background:var(--sage);padding:7rem 0;border-top:1px solid rgba(0,0,0,0.06);text-align:center;}
+.cta .sec-label{color:rgba(255,255,255,0.65);justify-content:center;}
+.cta .sec-label::before{background:rgba(255,255,255,0.4);}
+.cta .sec-label::after{content:'';width:22px;height:2px;background:rgba(255,255,255,0.4);flex-shrink:0;}
+.cta .sec-title{color:#fff;margin-bottom:1rem;}
+.cta .sec-title em{color:var(--gold2);}
+.cta .sec-body{color:rgba(255,255,255,0.7);margin:0 auto 2.5rem;text-align:center;max-width:520px;}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;}
+.cta-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.clink{font-size:0.76rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);padding:0.6rem 1.3rem;border:1px solid rgba(255,255,255,0.2);border-radius:4px;transition:all 0.22s;}
+.clink:hover{border-color:rgba(255,255,255,0.6);color:#fff;}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{background:var(--ink);padding:1.8rem 0;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:#fff;}
+.footer-brand span{color:var(--sage3);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.footer-links a:hover{color:rgba(255,255,255,0.7);}
+.footer-copy{font-size:0.65rem;color:rgba(255,255,255,0.25);}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding:8rem 2rem 5rem;}
+  .hero-right{display:none;}
+  .about-grid,.services-header{grid-template-columns:1fr;gap:2.5rem;}
+  .svc-grid,.testi-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  
+  .p-grid{grid-template-columns:1fr;}
+  .p-grid.two{grid-template-columns:1fr;}
+  .process-row{grid-template-columns:1fr 1fr;}
+  .pstep::after{display:none;}
+}
+@media(max-width:768px){
+  .nav{padding:0 1.5rem;}
+  .nav-menu{display:none;}
+  .container{padding:0 1.5rem;}
+  .hero{padding:7rem 1.5rem 4rem;}
+  .svc-grid,.why-grid,.testi-grid{grid-template-columns:1fr;}
+  .process-row{grid-template-columns:1fr;}
+  .skills-bar-inner{gap:1.5rem;}
+  .footer-inner{flex-direction:column;text-align:center;}
+  .about-nums{grid-template-columns:1fr 1fr;}
+  .cta-links{flex-direction:column;align-items:center;gap:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <a href="#hero" class="nav-brand">Merihan<span>.</span></a>
+  <ul class="nav-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="live-pill"><span class="live-dot"></span>Open to new projects</div>
+    <h1 class="hero-title">
+      Healthcare content that<br/>
+      <em>ranks, reads,</em><br/>
+      and converts.
+    </h1>
+    <p class="hero-sub">
+      I'm <strong>Merihan Ewees</strong> — a <strong>Pharmacist &amp; Medical Content Writer</strong> specializing in SEO-driven healthcare content. I help pharma brands, healthcare clinics, and medical device companies publish content that earns patient trust, passes clinical review, and ranks on Google.
+    </p>
+    <div class="proof-row">
+      <span class="proof-chip">Pharmacy graduate — real clinical background</span>
+      <span class="proof-chip">Published for UAE healthcare &amp; pharma clients</span>
+      <span class="proof-chip">SEO-optimized content that ranks</span>
+      <span class="proof-chip">SEO-optimized content that ranks</span>
+    </div>
+    <div class="cta-row">
+      <a href="mailto:merihanewees@gmail.com" class="btn btn-sage">✉ Email Me Now</a>
+      
+      <a href="#portfolio" class="btn btn-outline">See My Work →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-stat"><strong>Rx+SEO</strong><span>Dual Expertise</span></div>
+      <div class="trust-stat"><strong>UAE · US · UK</strong><span>Markets Served</span></div>
+      <div class="trust-stat"><strong>English</strong><span>Native Level</span></div>
+      <div class="trust-stat"><strong>24hr</strong><span>Quote Turnaround</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <span class="card-badge">Recent Project</span>
+      <h4>OTC Brand Article — UAE</h4>
+      <p>SEO-optimized patient education article for a pain relief brand, targeting migraine and headache search intent — clinically accurate, conversion-focused.</p>
+    </div>
+    <div class="hero-card">
+      <span class="card-badge">Medical Device</span>
+      <h4>Scar Care Brand — Patient Content</h4>
+      <p>Full content suite for a silicone scar treatment brand — buyer's guide, usage instructions, and clinical education — written with IFU-level accuracy.</p>
+    </div>
+    <div class="fiverr-strip">
+      <span style="font-size:1.3rem;">🟢</span>
+      <div class="fiverr-strip-text">
+        <p>Available on Fiverr</p>
+        <span>Medical writing · SEO content · Pharma copy</span>
+      </div>
+      <a href="#contact" class="fiverr-btn">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Medical Content Writer</span><span>SEO Medical Writer</span><span>Healthcare Content Specialist</span><span>Pharma Copywriter</span><span>Patient Education</span><span>HCP Communications</span><span>Health Blogging</span><span>Wound Care Content</span><span>Medical Content Writer</span><span>SEO Medical Writer</span><span>Healthcare Content Specialist</span><span>Clinical Accuracy</span><span>Pharma Copywriter</span><span>Patient Education</span><span>HCP Communications</span><span>Health Blogging</span><span>Wound Care Content</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="container">
+    <span class="sec-label">Who I am</span>
+    <h2 class="sec-title">You don't just need a writer.<br/>You need someone who <em>understands</em> the medicine.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-body">
+          <p>Most medical writers research a topic and write confidently about it. I do something different: I come with a <strong>pharmacy degree, clinical training, and hands-on experience</strong> counselling real patients — so your content gets depth that no amount of Googling can replicate.</p>
+          <p>I got into content writing because I kept seeing the same frustrating pattern: healthcare brands publishing content that was either <span class="hl">too clinical to connect with patients</span>, or too vague to be trusted by professionals. I write for both — the patient Googling symptoms at midnight, the doctor opening an HCP portal, the traveler in a foreign airport feeling unwell.</p>
+          <p>I write in a voice that feels human, not clinical — because I know what it's like to stand across from a worried patient and find the right words in real time. That experience shapes every sentence I write.</p>
+          <p>If you're looking for a writer who treats your brief like a clinical case — reads everything, asks the right questions, and delivers something your audience will actually read — <span class="hl">that's exactly what I do.</span></p>
+        </div>
+        <div class="disclaimer">⚠️ Some projects are not publicly displayed due to client confidentiality. All samples shown reflect my actual published work. Client names are withheld by agreement — not because the work isn't real.</div>
+      </div>
+      <div class="about-right reveal reveal-delay-2">
+        <div class="about-quote">
+          <p>My edge isn't just writing well — it's knowing when a clinical claim needs a reference, when a patient question signals high purchase intent, and how to make complex medicine feel genuinely human.</p>
+        </div>
+        <div class="cred-list">
+          <div class="cred-item"><div class="cred-dot"></div><div><p>B.Pharm — Pharmacist</p><span>Clinical foundation behind every word I write</span></div></div>
+          <div class="cred-item"><div class="cred-dot"></div><div><p>Pharmacy & Hospital Training</p><span>Dispensing, patient counselling, TPN review, toxicology</span></div></div>
+          <div class="cred-item"><div class="cred-dot"></div><div><p>UAE · US · UK Markets</p><span>Fluent in region-specific tone and regulatory language</span></div></div>
+          <div class="cred-item"><div class="cred-dot"></div><div><p>Medical Writing Certification — In Progress</p><span>Coursera · Clinical Research · Writing in the Sciences</span></div></div>
+        </div>
+        <div class="about-nums">
+          <div class="num-card"><strong>3</strong><span>Client Verticals</span></div>
+          <div class="num-card"><strong>2</strong><span>Native Languages</span></div>
+          <div class="num-card"><strong>Rx</strong><span>Pharma Degree</span></div>
+          <div class="num-card"><strong>24h</strong><span>Response Time</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW I WORK ══ -->
+<section class="process-section" id="process">
+  <div class="container">
+    <span class="sec-label">How I work</span>
+    <h2 class="sec-title" style="color:#fff;">A process that guarantees<br/><em>zero surprises.</em></h2>
+    <p class="sec-body" style="color:rgba(255,255,255,0.5);margin-top:0.5rem;">Every piece I write goes through the same five-step process — because good medical content isn't improvised, it's built.</p>
+    <div class="process-row">
+      <div class="pstep reveal">
+        <span class="pstep-num">01</span>
+        <span class="pstep-icon">🔍</span>
+        <p class="pstep-title">Research</p>
+        <p class="pstep-sub">Clinical guidelines, peer-reviewed sources, brand brief, and competitor analysis — before I write a single word.</p>
+      </div>
+      <div class="pstep reveal reveal-delay-1">
+        <span class="pstep-num">02</span>
+        <span class="pstep-icon">⚕️</span>
+        <p class="pstep-title">Clinical Validation</p>
+        <p class="pstep-sub">Every claim checked against evidence. No unverified statements. No gray-area language that creates compliance risk.</p>
+      </div>
+      <div class="pstep reveal reveal-delay-2">
+        <span class="pstep-num">03</span>
+        <span class="pstep-icon">📐</span>
+        <p class="pstep-title">SEO Structuring</p>
+        <p class="pstep-sub">Keywords integrated naturally. Headers built for featured snippets. Structure optimized for how patients actually search.</p>
+      </div>
+      <div class="pstep reveal reveal-delay-3">
+        <span class="pstep-num">04</span>
+        <span class="pstep-icon">✍️</span>
+        <p class="pstep-title">Writing</p>
+        <p class="pstep-sub">Clear, human, brand-aligned prose. Clinical accuracy without the clinical coldness. Written to be read, not just published.</p>
+      </div>
+      <div class="pstep reveal">
+        <span class="pstep-num">05</span>
+        <span class="pstep-icon">✅</span>
+        <p class="pstep-title">Revision & Delivery</p>
+        <p class="pstep-sub">Self-audited before you see it. One round of revisions included. Delivered ready to publish — not "almost ready."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="reveal">
+        <span class="sec-label">What I offer</span>
+        <h2 class="sec-title">Four services.<br/><em>One outcome:</em><br/>content that earns trust.</h2>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="sec-body">Here's exactly what you can hire me for. Each service is scoped around one thing: results that matter to your audience and your brand. Reach out and I'll confirm a quote within 24 hours.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:0.8rem;flex-wrap:wrap;">
+          <a href="mailto:merihanewees@gmail.com" class="btn btn-sage">Get a Free Quote</a>
+          
+        </div>
+      </div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <h3>Health Blog Articles</h3>
+        <p>Long-form, SEO-optimized blog posts for healthcare brands, clinics, and wellness platforms. Structured to rank on Google and keep real people reading — not just satisfy an algorithm.</p>
+        <ul class="svc-outcomes">
+          <li>Targets high-intent health search queries</li>
+          <li>Built around EEAT signals (expertise, authority, trust)</li>
+          <li>Passes medical review without heavy edits</li>
+        </ul>
+        
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-num">02</div>
+        <h3>Pharma &amp; OTC Content</h3>
+        <p>Branded articles, product pages, and patient-facing copy for pharmaceutical companies. I understand the regulatory line between education and promotion — and I write right up to it, never past it.</p>
+        <ul class="svc-outcomes">
+          <li>Compliance-aware and brand-aligned</li>
+          <li>Pharmacokinetic &amp; clinical accuracy</li>
+          <li>Supports both education and conversion</li>
+        </ul>
+        
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">03</div>
+        <h3>HCP Communications</h3>
+        <p>Emails, portal content, and clinical summaries for healthcare professionals. This isn't patient copy with longer words — it's a genuinely different register, and I write it natively.</p>
+        <ul class="svc-outcomes">
+          <li>Calibrated for physician-level readers</li>
+          <li>Clinical tone without being cold</li>
+          <li>Onboarding, education, and engagement</li>
+        </ul>
+        
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-num">04</div>
+        <h3>Patient Education Materials</h3>
+        <p>Guides, leaflets, and step-by-step instructions that help patients understand their condition, medication, or recovery — clear enough for a first-time diagnosis, accurate enough for a pharmacist to approve.</p>
+        <ul class="svc-outcomes">
+          <li>Plain language, clinically sound</li>
+          <li>Reduces patient confusion and callbacks</li>
+          <li>Adapted per region and audience</li>
+        </ul>
+        
+      </div>
+    </div>
+    <div class="svc-cta reveal">
+      <p><strong>Not sure which service fits?</strong> Send me a quick message describing what you need — I'll recommend the right format and send a quote within 24 hours.</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <a href="mailto:merihanewees@gmail.com" class="btn btn-sage">✉ Email Me</a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <span class="sec-label">Real published work</span>
+    <h2 class="sec-title">Content that <em>performs</em> —<br/>not just looks good.</h2>
+    <p class="sec-body" style="margin-bottom:1.2rem;">Every excerpt below is taken directly from a published article — exactly as it went live. No polishing for the portfolio. <strong>What you read is what I delivered.</strong></p>
+    <div class="portfolio-note">Client names withheld by confidentiality agreement. Work is real and published.</div>
+
+    <!-- 01 HEALTHCARE -->
+    <div class="cat-row">
+      <span class="cat-pill cp-h">01 — Healthcare & Patient Education</span>
+      <span class="cat-line"></span><span class="cat-count">1 piece</span>
+    </div>
+    <div class="p-grid single reveal" style="margin-bottom:3.5rem;">
+      <div class="pcard ph">
+        <div class="p-badge pbh">Patient Decision Guide <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">Medical Center or Hospital: Which Is the Right Choice for You?</h3>
+        <p class="p-meta">Healthcare client (UAE) · SEO blog · Patient-facing audience</p>
+        <div class="p-excerpt eh">
+          <p>This is a question many people ask in moments of worry. In reality, many conditions that send people rushing to the emergency room can be safely and efficiently managed in a fully equipped medical center, saving time, reducing costs, and avoiding unnecessary stress.</p>
+          <p>The difference between a medical center and a hospital is not about the quality of care, but about the nature and complexity of the condition. For health issues that do not require admission, major surgery, or intensive monitoring, a nearby medical center is often the most appropriate and fastest option.</p>
+          <p>This treatment journey is supported by a unified electronic medical record system across branches. What is documented for you today at one location is available to your doctor tomorrow at any other branch, as if you never left your usual clinic.</p>
+        </div>
+        <div class="p-value"><strong>Value delivered:</strong> Redirected unnecessary ER traffic to the client's centers. Reduced patient anxiety and positioned the brand as the smart, convenient choice — not a compromise.</div>
+        <div class="p-tags"><span class="ptag">UAE Healthcare</span><span class="ptag">Patient Decision</span><span class="ptag">Local SEO</span><span class="ptag">Confidential Client</span></div>
+      </div>
+    </div>
+
+    <!-- 02 PHARMA -->
+    <div class="cat-row">
+      <span class="cat-pill cp-p">02 — Pharmaceutical Content</span>
+      <span class="cat-line"></span><span class="cat-count">3 pieces</span>
+    </div>
+    <div class="p-grid reveal" style="margin-bottom:3.5rem;">
+      <div class="pcard pp">
+        <div class="p-badge pbp">Pharma Product Article <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">Migraine vs. Headache: How to Tell the Difference and Find Relief</h3>
+        <p class="p-meta">OTC pharma client · Branded educational content · Patient-facing</p>
+        <div class="p-excerpt ep">
+          <p>Is it just a headache or something more? When a sudden pounding starts and stops you in your tracks, it's natural to wonder if you're dealing with a simple headache or a migraine attack.</p>
+          <p>Understanding the difference between headache and migraine is key to finding fast, effective relief, especially when your day can't slow down.</p>
+          <p>Fast-acting options containing <strong>ibuprofen 400mg</strong> can help provide reliable pain relief when you need it most. When taken on an empty stomach, the medicine reaches peak levels in the blood in about 30 minutes, helping you feel relief sooner.</p>
+        </div>
+        <div class="p-value vp"><strong>Value delivered:</strong> Educated patients using clinical criteria while driving product consideration — without crossing regulatory lines. Pharmacokinetic data used credibly to strengthen the fast-acting claim.</div>
+        <div class="p-tags"><span class="ptag">OTC Pharma</span><span class="ptag">Neurology</span><span class="ptag">Branded Content</span><span class="ptag">Confidential Client</span></div>
+      </div>
+      <div class="pcard pp">
+        <div class="p-badge pbp">Short-Form Content <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">Headache at Work? Try These Simple Steps First</h3>
+        <p class="p-meta">OTC pharma client · Short-form patient content · Actionable format</p>
+        <div class="p-excerpt ep">
+          <ol>
+            <li>Drink water to stay hydrated and help ease headache discomfort.</li>
+            <li>Take a short break from screens to reduce eye strain and mental fatigue.</li>
+            <li>Stretch your neck and shoulders to relieve muscle tension.</li>
+            <li>Check your posture and lighting to minimize physical triggers.</li>
+            <li>If the pain continues and ibuprofen is suitable for you, one softgel may help provide fast headache relief for many adults when used as directed.</li>
+          </ol>
+        </div>
+        <div class="p-value vp"><strong>Value delivered:</strong> Built trust first with genuinely useful advice, then introduced the product as a natural final step — not the first resort. Compliance-safe and conversion-smart.</div>
+        <div class="p-tags"><span class="ptag">OTC Pharma</span><span class="ptag">Short-Form</span><span class="ptag">Patient-Facing</span><span class="ptag">Confidential Client</span></div>
+      </div>
+      <div class="pcard pp">
+        <div class="p-badge pbp">HCP Email Copy <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">Welcome to the HCP Portal — Global Pharma Brand, UAE</h3>
+        <p class="p-meta">Global pharma client · HCP onboarding email · Physician audience</p>
+        <div class="p-excerpt ep">
+          <p><strong>Subject:</strong> Welcome to the HCP Portal</p>
+          <p>Dear Dr. [Doctor's name],</p>
+          <p>Thank you for registering. You are now part of the UAE HCP portal. Through the portal, you can access curated scientific evidence, clinical tools, and educational resources designed to support real-world clinical practice.</p>
+          <p>As a registered healthcare professional, you now have exclusive access to expert insights and clinical resources tailored to your specialty.</p>
+        </div>
+        <div class="p-value vp"><strong>Value delivered:</strong> Warm but professional onboarding that made physicians feel they'd joined something valuable. Tone calibrated for a doctor-level audience — not adapted from patient copy.</div>
+        <div class="p-tags"><span class="ptag">Global Pharma</span><span class="ptag">HCP Email</span><span class="ptag">Onboarding</span><span class="ptag">Confidential Client</span></div>
+      </div>
+    </div>
+
+    <!-- 03 MEDICAL DEVICES -->
+    <div class="cat-row">
+      <span class="cat-pill cp-d">03 — Medical Devices & Wound Care</span>
+      <span class="cat-line"></span><span class="cat-count">3 pieces</span>
+    </div>
+    <div class="p-grid reveal" style="margin-bottom:3.5rem;">
+      <div class="pcard pd">
+        <div class="p-badge pbd">Clinical Education <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">Why Does Surgery Leave a Scar?</h3>
+        <p class="p-meta">Medical device client · Clinical education · Patient-facing</p>
+        <div class="p-excerpt ed">
+          <p>Surgery leaves a scar because the skin begins a natural healing process as soon as an incision is made. During this process, the body produces collagen to help close and strengthen the wound.</p>
+          <p>As the scar matures, it may change in color, thickness, and texture over time. If excess collagen builds up, the scar can become raised, thickened, or more visible.</p>
+          <p>Several factors can influence how a scar heals, including <strong>genetics, skin tone, wound location, and post-surgical care.</strong> Starting the right scar care at the right time can play an important role in surgical scar removal.</p>
+        </div>
+        <div class="p-value"><strong>Value delivered:</strong> Explained collagen biology in plain language without oversimplifying — building the clinical case for early intervention and positioning the client's product as part of the solution.</div>
+        <div class="p-tags"><span class="ptag">Medical Device</span><span class="ptag">Dermatology</span><span class="ptag">Patient Education</span><span class="ptag">Confidential Client</span></div>
+      </div>
+      <div class="pcard pd">
+        <div class="p-badge pbd">Buyer's Guide <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">How to Select the Right Silicone Scar Sheet for Your Surgery Scar</h3>
+        <p class="p-meta">Medical device client · Product buyer's guide · Post-surgical patients</p>
+        <div class="p-excerpt ed">
+          <p>Have you ever wondered why some scars heal smoothly while others remain visible for years?</p>
+          <p>You didn't go through surgery just to be left with a scar you want to hide. If your scar looks raised or remains noticeable over time, it can quickly become a daily reminder you weren't expecting.</p>
+          <p>You don't have to "wait and see." Medical-grade silicone scar sheets are the gold standard in modern scar care, clinically proven for both new and existing scars. The real game-changer is choosing the right silicone scar sheet for your scar's shape, size, and location.</p>
+        </div>
+        <div class="p-value"><strong>Value delivered:</strong> Opened with emotional resonance, shifted to clinical authority, guided the reader toward the right product — a conversion journey disguised as education.</div>
+        <div class="p-tags"><span class="ptag">Medical Device</span><span class="ptag">Wound Care</span><span class="ptag">Buyer Guide</span><span class="ptag">Confidential Client</span></div>
+      </div>
+      <div class="pcard pd">
+        <div class="p-badge pbd">Patient Instructions <span class="lang-chip">EN</span></div>
+        <h3 class="p-title">How to Use Your Silicone Scar Sheet: Step-by-Step Guide</h3>
+        <p class="p-meta">Medical device client · Usage instructions · Post-op patients</p>
+        <div class="p-excerpt ed">
+          <p><strong>Step 1: Prepare the Skin</strong><br/>Wash your hands and cleanse the scar with mild soap (baby soap is recommended), then pat dry. Keep the area hair-free to help improve adhesion.</p>
+          <p><strong>Step 2: Apply the Sheet</strong><br/>Peel off the protective film and trim the sheet to fit your scar. Apply the adhesive side gently onto the skin without stretching. Wear for 20 to 22 hours daily for at least 90 days for optimal results.</p>
+          <p><strong>Step 3: Clean and Reuse</strong><br/>Clean daily with mild soap, rinse, and air dry. Avoid drying with paper, as it may damage the silicone layer. Replace when adhesion decreases.</p>
+        </div>
+        <div class="p-value"><strong>Value delivered:</strong> Safety-conscious, plain-language instructions that reduced patient error — while reinforcing the product's ease-of-use positioning.</div>
+        <div class="p-tags"><span class="ptag">Medical Device</span><span class="ptag">Patient Instructions</span><span class="ptag">Post-Surgical</span><span class="ptag">Confidential Client</span></div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ══ WHY CHOOSE ME ══ -->
+<section class="why" id="why">
+  <div class="container">
+    <span class="sec-label">Why work with me</span>
+    <h2 class="sec-title" style="color:#fff;">The difference between a writer<br/>and a <em>medical content strategist.</em></h2>
+    <p class="sec-body" style="color:rgba(255,255,255,0.55);margin-bottom:0;">Any writer can fill a page. I build content your compliance team approves, your SEO team celebrates, and your patients actually finish reading.</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🎓</span>
+        <h3>A pharmacy degree, not just research skills</h3>
+        <p>I understand drug mechanisms, dosing logic, and clinical language because I <strong>studied and practiced them</strong>. Your content gets depth that no amount of secondary research can replicate.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">📈</span>
+        <h3>SEO built for competitive health SERPs</h3>
+        <p>Health is one of the hardest niches to rank in. I write with <strong>EEAT signals built in</strong> — clinical sourcing, structured content, and author authority that Google's health algorithms reward.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">✅</span>
+        <h3>Compliance-aware from training, not training courses</h3>
+        <p>I know what you can and can't say about a pharmaceutical product — because I stood behind a dispensing counter. <strong>Fewer review rounds. No rogue claims.</strong></p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🌍</span>
+        <h3>UAE, US &amp; UK market fluency</h3>
+        <p>I adapt tone, terminology, and regulatory references per market. UAE patients read differently than US patients. I write for <strong>your specific audience</strong> — not a generic global reader.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">📱</span>
+        <h3>Mobile-first by default</h3>
+        <p>Over 70% of health searches happen on mobile. Every article I write is <strong>structured for small screens</strong> — short paragraphs, scannable headers, minimal cognitive load.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">🤝</span>
+        <h3>A partner, not just a vendor</h3>
+        <p>I come to projects with a strategic perspective. I'll <strong>flag a weak brief, suggest a better angle</strong>, or spot a keyword opportunity you hadn't considered. You get a collaborator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SAMPLE TOPICS ══ -->
+<section class="samples" id="samples">
+  <div class="container">
+    <span class="sec-label">Content ideas that attract clients</span>
+    <h2 class="sec-title">Sample topics I specialize in —<br/><em>proven to rank and convert.</em></h2>
+    <p class="sec-body">These are the article types I write most frequently — high search intent, clinically sound, built around what patients are actually searching for.</p>
+    <div class="sample-list">
+      <div class="sample-item reveal">
+        <div class="s-num">01</div>
+        <div class="s-content">
+          <h3>Ibuprofen vs. Paracetamol: Which Should You Take and When?</h3>
+          <p>A comparison article targeting patients searching for OTC pain relief options. Covers mechanism of action, indications, and safety in plain language — ideal for pharma brand blogs targeting high purchase-intent queries.</p>
+          <div class="kw-row"><span class="kw">ibuprofen vs paracetamol</span><span class="kw">OTC pain relief UAE</span><span class="kw">when to take ibuprofen</span><span class="kw">anti-inflammatory UAE</span></div>
+        </div>
+      </div>
+      <div class="sample-item reveal reveal-delay-1">
+        <div class="s-num">02</div>
+        <div class="s-content">
+          <h3>How Silicone Gel Works on Scars: The Science Patients Need to Know</h3>
+          <p>Evidence-based article explaining the mechanism of silicone in scar management — TEWL reduction, occlusive barrier function — written for patients who want to understand their treatment, not just follow instructions.</p>
+          <div class="kw-row"><span class="kw">silicone gel for scars</span><span class="kw">scar treatment UAE</span><span class="kw">how silicone heals scars</span><span class="kw">best scar treatment</span></div>
+        </div>
+      </div>
+      <div class="sample-item reveal">
+        <div class="s-num">03</div>
+        <div class="s-content">
+          <h3>5 Signs Your Headache Is Actually a Migraine (And What to Do Next)</h3>
+          <p>A listicle-format SEO article targeting one of the highest-volume health queries in the Gulf. Clinically accurate, emotionally resonant, with a brand-aligned CTA — ideal for OTC pharma blogs.</p>
+          <div class="kw-row"><span class="kw">migraine symptoms</span><span class="kw">headache vs migraine UAE</span><span class="kw">migraine treatment</span><span class="kw">pain relief UAE</span></div>
+        </div>
+      </div>
+      <div class="sample-item reveal reveal-delay-1">
+        <div class="s-num">04</div>
+        <div class="s-content">
+          <h3>Post-Surgery Scar Care: A Week-by-Week Patient Guide</h3>
+          <p>A structured, timeline-based guide for patients recovering from surgery — covering healing stages, when to start scar treatment, and how to evaluate progress. Perfect for surgical or dermatology brands.</p>
+          <div class="kw-row"><span class="kw">post surgery scar care</span><span class="kw">scar healing timeline</span><span class="kw">surgery recovery UAE</span><span class="kw">silicone scar sheets</span></div>
+        </div>
+      </div>
+      <div class="sample-item reveal">
+        <div class="s-num">05</div>
+        <div class="s-content">
+          <h3>Understanding Inflammation: Why Your Body Hurts (And How to Help It Heal)</h3>
+          <p>A foundational health education article demystifying inflammation for general patients — anchored in pharmacology, written for health-literate but non-specialist audiences. Strong pillar content for pain or anti-inflammatory brands.</p>
+          <div class="kw-row"><span class="kw">what is inflammation</span><span class="kw">anti-inflammatory medication</span><span class="kw">inflammation and pain</span><span class="kw">health education UAE</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <span class="sec-label">What clients say</span>
+    <h2 class="sec-title">Results speak.<br/><em>Clients confirm.</em></h2>
+    <div class="testi-note">⚡ Testimonial structure ready — being updated with active client feedback</div>
+    <div class="testi-grid">
+      <div class="tcard reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Merihan delivered what our in-house team had been struggling to produce for months — medically accurate, SEO-ready, and not a single compliance flag. She understood the brief immediately and asked exactly the right questions before starting."</blockquote>
+        <div class="tcard-author">
+          <div class="t-avatar av1">S</div>
+          <div><p class="t-name">Digital Marketing Manager</p><p class="t-role">Healthcare Group, UAE · Confidential</p></div>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"What sets Merihan apart is that she doesn't just write — she thinks about the patient journey. The content she delivered felt like it came from a clinician, not a copywriter. She also flagged a safety point we'd missed in our brief. That kind of initiative is rare."</blockquote>
+        <div class="tcard-author">
+          <div class="t-avatar av2">L</div>
+          <div><p class="t-name">Product Director</p><p class="t-role">Medical Device Brand · Confidential</p></div>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We needed patient instructions that were accurate enough for clinical review but simple enough for a post-op patient at home. Merihan nailed both. Clear, safe, and exactly on-brand. We'll be using her for all future patient education content."</blockquote>
+        <div class="tcard-author">
+          <div class="t-avatar av3">N</div>
+          <div><p class="t-name">Content Manager</p><p class="t-role">OTC Pharma Brand · Confidential</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SKILLS BAR -->
+<div class="skills-bar">
+  <div class="container">
+    <div class="skills-bar-inner">
+      <p class="sb-label">Core skills</p>
+      <div class="sb-tags">
+        <span class="sb-tag">Evidence-Based Writing</span><span class="sb-tag">Healthcare SEO</span><span class="sb-tag">Patient Education</span><span class="sb-tag">Pharmacology</span><span class="sb-tag">Pharma Copywriting</span><span class="sb-tag">HCP Communications</span><span class="sb-tag">Clinical Research</span><span class="sb-tag">Health Blogging</span><span class="sb-tag">Brand Voice</span><span class="sb-tag">Wound Care Content</span><span class="sb-tag">Medical Literature Review</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA / CONTACT ══ -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div style="max-width:640px;margin:0 auto;">
+      <span class="sec-label">Ready to work together?</span>
+      <h2 class="sec-title">Your audience deserves content<br/>worth <em>reading and trusting.</em></h2>
+      <p class="sec-body" style="color:rgba(255,255,255,0.7);text-align:center;max-width:100%;margin-bottom:2.5rem;">Tell me what you need — one article, a full content plan, or a quick question. I'll respond within 24 hours with a clear quote and a realistic timeline. No long forms. No waiting a week for a reply.</p>
+      <div class="cta-btns">
+        <a href="mailto:merihanewees@gmail.com" class="btn btn-white">✉ Email Me Now</a>
+        
+        <a href="#portfolio" class="btn btn-outline-white">Review My Work</a>
+      </div>
+      <div class="cta-links">
+        <a href="https://linkedin.com/in/merihan-ewees-24bb2b285" target="_blank" class="clink">↗ LinkedIn</a>
+        <a href="mailto:merihanewees@gmail.com" class="clink">merihanewees@gmail.com</a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Merihan<span>.</span></span>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 Merihan Emad Ewees · Medical Content Writer · Pharmacist · Alexandria, Egypt</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
